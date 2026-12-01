@@ -6,6 +6,8 @@ extends CharacterBody3D
 @onready var crosshair: Control = $Crosshair
 @onready var no_check: Control = $no_check
 @onready var hand: Node3D = $Head/Hand
+@onready var pause_menu: PopupWindowPanel = $PauseMenu
+@onready var spot_light_3d: SpotLight3D = $Head/Hand/flashlight/SpotLight3D
 
 # The time limit for the game is from here
 @onready var shit_meter: Control = $shitMeter
@@ -99,6 +101,7 @@ func _ready() -> void:
 	# Ensure rotation and scaling happen around the center.
 	crosshair.resized.connect(_update_crosshair_pivot)
 	call_deferred("_update_crosshair_pivot")
+	pause_menu.visible = false
 
 func _on_shit_meter_warning(_percent: float) -> void:
 	no_check.visible = true
@@ -187,14 +190,24 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	_update_interactable_target()
 	_update_pickup_crosshair(delta)
+	# Pause Menu
+	if Input.is_action_just_pressed("pause"):
+		if pause_menu.visible == false:
+			pause_menu.visible = true
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else:
+			pause_menu.visible = false
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	# Toggle light
 	if Input.is_action_just_pressed("toggle_light"):
 		_light_on = not _light_on
 		# rotate hand down when off
 		if _light_on:
 			hand.rotation.x = 0.0
+			spot_light_3d.visible = true
 		else:
 			hand.rotation.x = deg_to_rad(60.0)
+			spot_light_3d.visible = false
 	# Head/hand bob
 	var speed2d := Vector2(velocity.x, velocity.z).length()
 	var sprinting := Input.is_action_pressed("sprint") and speed2d > 0.1

@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://ci8vclcp01kqe" path="res://textures/why.png" id="10_l4821"]
 [ext_resource type="Texture2D" uid="uid://tm2mkcmrjke" path="res://textures/die.png" id="11_4f05y"]
 [ext_resource type="AudioStream" uid="uid://cn84wc8cres0c" path="res://sfx/freesound_community-air-conditioning-ambient-sound-loop-32396.ogg" id="15_4dfl0"]
+[ext_resource type="PackedScene" uid="uid://cij5tw30youjp" path="res://menuTemplate/scenes/windows/pause_menu.tscn" id="19_5a83m"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_j6vuq"]
 radius = 0.4
@@ -218,6 +219,10 @@ stream = SubResource("AudioStreamRandomizer_5d25b")
 volume_db = -20.0
 autoplay = true
 bus = &"SFX"
+
+[node name="PauseMenu" parent="." unique_id=156357199 instance=ExtResource("19_5a83m")]
+visible = false
+main_menu_scene_path = "uid://dda1p8mnowc73"
 
 [connection signal="warning_reached" from="shitMeter" to="." method="_on_shit_meter_warning_reached"]
 

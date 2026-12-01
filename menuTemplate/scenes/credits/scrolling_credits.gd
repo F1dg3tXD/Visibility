@@ -8,6 +8,7 @@ signal end_reached
 @export var scroll_restart_delay : float = 1.5
 @export var scroll_paused : bool = false
 
+
 var timer : Timer = Timer.new()
 var _current_scroll_position : float = 0.0
 

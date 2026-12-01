@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://d022buse75b27" path="res://models/trash.glb" id="1_0p03n"]
 [ext_resource type="Script" uid="uid://bvwouak0rqgp2" path="res://entities/trash_can.gd" id="2_1b20y"]
+[ext_resource type="PackedScene" uid="uid://b8jtwl01fs71e" path="res://models/TP.glb" id="4_ekigh"]
 [ext_resource type="PackedScene" uid="uid://keyf5g5ksta0" path="res://entities/key.tscn" id="4_wws6v"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_1b20y"]
@@ -30,5 +31,31 @@ shape = SubResource("ConvexPolygonShape3D_khk8i")
 
 [node name="keySpawn" type="Marker3D" parent="." index="2" unique_id=502643952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.379864, 0)
+
+[node name="Full" type="Node3D" parent="." index="3" unique_id=147221031]
+
+[node name="toiletpaper2" parent="Full" index="0" unique_id=2122515930 instance=ExtResource("4_ekigh")]
+transform = Transform3D(-0.25015044, -0.319405, -0.91400504, -0.78728807, 0.6165854, 0, 0.56356215, 0.71958524, -0.40570283, -0.021283835, 0.81410784, -0.00130108)
+
+[node name="toiletpaper3" parent="Full" index="1" unique_id=1604272362 instance=ExtResource("4_ekigh")]
+transform = Transform3D(0.2292066, 0.29266286, -0.9283387, -0.78728807, 0.6165854, 1.20908865e-08, 0.5724001, 0.73086995, 0.37173542, 0.08455902, 0.8958353, -0.036812425)
+
+[node name="toiletpaper4" parent="Full" index="2" unique_id=1289519813 instance=ExtResource("4_ekigh")]
+transform = Transform3D(-0.9203727, 0.3559924, 0.16181384, 0.061411124, -0.2770822, 0.9588818, 0.3861904, 0.89246565, 0.23315701, -0.15409938, 0.9924031, -0.036812425)
+
+[node name="toiletpaper5" parent="Full" index="3" unique_id=1028681146 instance=ExtResource("4_ekigh")]
+transform = Transform3D(0.75428194, -0.45124644, -0.47690225, -0.26994944, 0.44898197, -0.85178787, 0.5984868, 0.7712276, 0.2168453, 0.18912578, 1.0813248, -0.13936251)
+
+[node name="toiletpaper6" parent="Full" index="4" unique_id=153925496 instance=ExtResource("4_ekigh")]
+transform = Transform3D(0.75428194, -0.45124644, -0.47690225, -0.26994944, 0.44898197, -0.85178787, 0.5984868, 0.7712276, 0.2168453, 0.18912578, 0.8650453, -0.13936251)
+
+[node name="toiletpaper7" parent="Full" index="5" unique_id=485132537 instance=ExtResource("4_ekigh")]
+transform = Transform3D(0.75428194, -0.45124644, -0.47690225, -0.26994944, 0.44898197, -0.85178787, 0.5984868, 0.7712276, 0.2168453, 0.18912578, 0.8650453, 0.026363254)
+
+[node name="toiletpaper8" parent="Full" index="6" unique_id=110454781 instance=ExtResource("4_ekigh")]
+transform = Transform3D(0.891096, 0.45164347, -0.044343278, -0.26994944, 0.44898197, -0.85178787, -0.3647952, 0.77099514, 0.522007, -0.11456445, 0.9065026, 0.026363254)
+
+[node name="toiletpaper9" parent="Full" index="7" unique_id=1521905253 instance=ExtResource("4_ekigh")]
+transform = Transform3D(0.37845433, 0.91462946, -0.14221539, 0.036206096, -0.16815352, -0.9850958, -0.92491186, 0.36766452, -0.09675345, -0.13433014, 1.1556776, 0.13179561)
 
 [connection signal="body_entered" from="TrashInteract" to="." method="_on_trash_interact_body_entered"]

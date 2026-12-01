@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c3mvhayprxgub" path="res://menuTemplate/scenes/credits/scrolling_credits.gd" id="1_d5lv5"]
 [ext_resource type="PackedScene" uid="uid://cbyre8mpyp3yl" path="res://menuTemplate/scenes/credits/credits_label.tscn" id="2_sbjh6"]
+[ext_resource type="Script" uid="uid://8v4jp3xyqptf" path="res://menuTemplate/scenes/credits/after_end.gd" id="3_sbjh6"]
 
 [node name="ScrollingCredits" type="Control" unique_id=1162279489]
 layout_mode = 3
@@ -11,13 +12,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_d5lv5")
+scroll_paused = true
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1039720129]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-scroll_vertical = 343
+scroll_vertical = 3268
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 
@@ -125,3 +127,9 @@ License: [url=https://opensource.org/licenses/GPL-2.0]GNU General Public License
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 648)
 layout_mode = 2
+
+[node name="AfterEnd" type="Node" parent="." unique_id=293020241]
+script = ExtResource("3_sbjh6")
+main_menu_scene_path = "uid://dda1p8mnowc73"
+
+[connection signal="end_reached" from="." to="AfterEnd" method="_on_scrolling_credits_end_reached"]
